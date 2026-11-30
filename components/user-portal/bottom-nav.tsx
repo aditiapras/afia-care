@@ -1,22 +1,22 @@
 "use client";
 
 import {
-  ClipboardListIcon,
-  HouseIcon,
-  HistoryIcon,
-  ScanLineIcon,
-  UserRoundIcon,
-} from "lucide-react";
+  ClipboardList,
+  House,
+  History,
+  ScanLine,
+  User,
+} from "@keyline-icons/react/fill";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { label: "Beranda", href: "/d", icon: HouseIcon },
-  { label: "Riwayat", href: "/d/history", icon: HistoryIcon },
-  { label: "Scan", href: "/d/scan", icon: ScanLineIcon, prominent: true },
-  { label: "Izin", href: "/d/permits", icon: ClipboardListIcon },
-  { label: "Profil", href: "/d/profile", icon: UserRoundIcon },
+  { label: "Beranda", href: "/d", icon: House },
+  { label: "Riwayat", href: "/d/history", icon: History },
+  { label: "Scan", href: "/d/scan", icon: ScanLine, prominent: true },
+  { label: "Izin", href: "/d/permits", icon: ClipboardList },
+  { label: "Profil", href: "/d/profile", icon: User },
 ];
 
 export function BottomNav() {

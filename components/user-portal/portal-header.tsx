@@ -1,6 +1,6 @@
 "use client";
 
-import { BellIcon, HeartPulseIcon } from "lucide-react";
+import { Bell, HeartPulse } from "@keyline-icons/react/fill";
 import Link from "next/link";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { authClient } from "@/lib/auth-client";
@@ -27,7 +27,7 @@ export function PortalHeader() {
       />
       <div className="relative z-10 flex items-center justify-between">
         <Link href="/d" className="flex items-center gap-2" aria-label="Afia Care beranda">
-          <HeartPulseIcon className="size-6" />
+          <HeartPulse className="size-6" />
           <span className="text-lg font-bold tracking-tight">AFIA CARE</span>
         </Link>
         <div className="flex items-center gap-3">
@@ -36,7 +36,7 @@ export function PortalHeader() {
             aria-label="Notifikasi dan work permit"
             className="relative grid size-9 place-items-center rounded-full hover:bg-white/10"
           >
-            <BellIcon className="size-5" />
+            <Bell className="size-5" />
             <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-amber-300" />
           </Link>
           <Link href="/d/profile" aria-label="Buka profil">

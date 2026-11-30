@@ -12,6 +12,7 @@
     "@base-ui/react": "^1.9.0",
     "@convex-dev/better-auth": "^0.13.1",
     "@hookform/resolvers": "^7.0.9",
+    "@keyline-icons/react": "2.9.0",
     "@lglab/react-qr-code": "^1.9.0",
     "@tanstack/react-table": "^9.3.1",
     "better-auth": "^1.7.28",
