@@ -29,7 +29,6 @@ import {
   Smartphone,
   User,
   Users,
-  Wallet,
   X,
 } from "@keyline-icons/react/fill";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -38,6 +37,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PushNotificationControl } from "@/components/user-portal/push-notifications";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +98,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (val
       onClick={() => onChange(!checked)}
       className={cn("relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors", checked ? "bg-primary" : "bg-muted-foreground/30")}
     >
-      <span className={cn("size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-[18px]" : "translate-x-0.5")} />
+      <span className={cn("size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-4.5" : "translate-x-0.5")} />
     </button>
   );
 }
@@ -111,7 +111,7 @@ function InfoRow({ icon: Icon, label, value }: { icon: typeof User; label: strin
       </span>
       <div className="min-w-0">
         <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="text-sm font-medium break-words">{value}</p>
+        <p className="text-sm font-medium wrap-break-word">{value}</p>
       </div>
     </div>
   );
@@ -214,7 +214,7 @@ export default function EmployeeProfilePage() {
       )}
 
       <Card className="gap-0 overflow-hidden border-0 py-0 shadow-sm">
-        <div className="h-20 bg-gradient-to-br from-[#a32225] via-primary to-[#74191c]" />
+        <div className="h-20 bg-linear-to-br from-[#a32225] via-primary to-[#74191c]" />
         <CardContent className="-mt-10 space-y-4 p-4 pt-0">
           <div className="flex items-end justify-between">
             <div className="relative">
@@ -350,6 +350,9 @@ export default function EmployeeProfilePage() {
             />
           </div>
         ))}
+        <div className="border-t pt-4">
+          <PushNotificationControl />
+        </div>
         <MenuRow icon={Globe} label="Bahasa" desc="Bahasa Indonesia" onClick={soon("Pengaturan bahasa")} />
       </Section>
 

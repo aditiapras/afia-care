@@ -16,7 +16,7 @@ export function PortalHeader() {
     .toUpperCase();
 
   return (
-    <header className="relative isolate overflow-hidden bg-gradient-to-br from-[#a32225] via-primary to-[#74191c] px-5 pb-10 pt-5 text-primary-foreground">
+    <header className="relative isolate overflow-hidden bg-linear-to-br from-[#a32225] via-primary to-[#74191c] px-5 pb-10 pt-5 text-primary-foreground">
       <div
         aria-hidden="true"
         className="absolute -right-16 top-8 size-48 rounded-full border border-white/10"

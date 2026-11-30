@@ -268,7 +268,7 @@ export default function EmployeeHomePage() {
 
       <Link
         href="/d/permits/new"
-        className="flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#8f171b] to-primary p-4 text-primary-foreground shadow-sm"
+        className="flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-linear-to-r from-[#8f171b] to-primary p-4 text-primary-foreground shadow-sm"
       >
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-white/75">Dukungan tim</p>

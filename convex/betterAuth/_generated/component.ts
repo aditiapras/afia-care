@@ -1076,5 +1076,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
         any,
         Name
       >;
+      consumeOne: FunctionReference<"mutation", "internal", any, any, Name>;
+      incrementOne: FunctionReference<"mutation", "internal", any, any, Name>;
     };
   };
