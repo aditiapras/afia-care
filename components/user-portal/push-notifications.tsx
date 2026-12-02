@@ -99,7 +99,7 @@ export function PushNotificationControl() {
 
   if (!supported) {
     return (
-      <p className="text-xs text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Perangkat ini belum mendukung notifikasi push. Di iPhone, pasang aplikasi ke Layar Utama dulu (iOS 16.4 ke atas).
       </p>
     );
@@ -108,8 +108,8 @@ export function PushNotificationControl() {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
-        <p className="text-sm font-medium">Notifikasi push</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-base font-medium">Notifikasi push</p>
+        <p className="text-sm text-muted-foreground">
           {permission === "denied"
             ? "Diblokir di pengaturan browser."
             : subscribed

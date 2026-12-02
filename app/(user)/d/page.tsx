@@ -20,6 +20,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { NewPermitDrawer } from "@/components/user-portal/new-permit-drawer";
+import { PortalHeader } from "@/components/user-portal/portal-header";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
@@ -68,7 +70,7 @@ const PENGUMUMAN = [
 
 const AKSES_CEPAT = [
   { label: "Scan QR", href: "/d/scan", icon: QrCode },
-  { label: "Ajukan izin", href: "/d/permits/new", icon: Plane },
+  { label: "Ajukan izin", href: undefined, icon: Plane },
   { label: "Jadwal saya", href: "#jadwal", icon: CalendarDays },
   { label: "Riwayat", href: "/d/history", icon: History },
 ];
@@ -90,16 +92,18 @@ export default function EmployeeHomePage() {
   const tanggalHariIni = `${HARI[TODAY.getDay()]}, ${TODAY.getDate()} ${BULAN[TODAY.getMonth()]} ${TODAY.getFullYear()}`;
 
   return (
-    <div className="space-y-6 px-4 pb-6 pt-5">
+    <>
+      <PortalHeader />
+      <div className="relative z-10 -mt-5 space-y-6 rounded-t-3xl bg-[#faf9f8] px-4 pb-6 pt-5">
       <Card className="-mt-9 border-0 shadow-md">
         <CardContent className="space-y-4 p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs text-muted-foreground">PRESENSI HARI INI</p>
+              <p className="text-sm text-muted-foreground">PRESENSI HARI INI</p>
               <p className="mt-1 text-lg font-semibold">{statusPresensi.judul}</p>
-              <p className="text-sm text-muted-foreground">{statusPresensi.sub}</p>
+              <p className="text-base text-muted-foreground">{statusPresensi.sub}</p>
             </div>
-            <Badge variant="outline" className="shrink-0">Demo</Badge>
+            <Badge variant="outline" className="shrink-0 text-sm">Demo</Badge>
           </div>
 
           {phase === "selesai" ? (
@@ -128,35 +132,46 @@ export default function EmployeeHomePage() {
       </Card>
 
       <nav aria-label="Kategori beranda" className="-mx-4 flex gap-5 overflow-x-auto border-b px-4">
-        <a href="#untuk-anda" className="shrink-0 border-b-2 border-primary pb-2 text-sm font-semibold text-primary">Untuk Anda</a>
-        <a href="#jadwal" className="shrink-0 pb-2 text-sm text-muted-foreground">Jadwal</a>
-        <a href="#ringkasan" className="shrink-0 pb-2 text-sm text-muted-foreground">Ringkasan</a>
-        <a href="#aktivitas" className="shrink-0 pb-2 text-sm text-muted-foreground">Aktivitas</a>
-        <a href="#pengumuman" className="shrink-0 pb-2 text-sm text-muted-foreground">Pengumuman</a>
+        <a href="#untuk-anda" className="shrink-0 border-b-2 border-primary pb-2 text-base font-semibold text-primary">Untuk Anda</a>
+        <a href="#jadwal" className="shrink-0 pb-2 text-base text-muted-foreground">Jadwal</a>
+        <a href="#ringkasan" className="shrink-0 pb-2 text-base text-muted-foreground">Ringkasan</a>
+        <a href="#aktivitas" className="shrink-0 pb-2 text-base text-muted-foreground">Aktivitas</a>
+        <a href="#pengumuman" className="shrink-0 pb-2 text-base text-muted-foreground">Pengumuman</a>
       </nav>
 
       <section id="untuk-anda" className="space-y-4">
         <div>
-          <p className="text-xs text-muted-foreground">{tanggalHariIni}</p>
+          <p className="text-sm text-muted-foreground">{tanggalHariIni}</p>
           <h1 className="text-lg font-semibold">Apa kabar, {firstName}?</h1>
-          <p className="text-sm text-muted-foreground">Akses cepat untuk aktivitas kerja Anda.</p>
+          <p className="text-base text-muted-foreground">Akses cepat untuk aktivitas kerja Anda.</p>
         </div>
         <div className="grid grid-cols-4 gap-y-5">
-          {AKSES_CEPAT.map(({ label, href, icon: Icon }) => (
-            <Link key={label} href={href} className="flex flex-col items-center gap-2 text-center">
-              <span className="grid size-12 place-items-center rounded-2xl bg-rose-50 text-primary">
-                <Icon className="size-5" />
-              </span>
-              <span className="text-[11px] leading-tight text-foreground">{label}</span>
-            </Link>
-          ))}
+          {AKSES_CEPAT.map(({ label, href, icon: Icon }) => {
+            const isi = (
+              <>
+                <span className="grid size-12 place-items-center rounded-2xl bg-rose-50 text-primary">
+                  <Icon className="size-5" />
+                </span>
+                <span className="text-sm leading-tight text-foreground">{label}</span>
+              </>
+            );
+            const kelas = "flex flex-col items-center gap-2 text-center";
+
+            return href ? (
+              <Link key={label} href={href} className={kelas}>
+                {isi}
+              </Link>
+            ) : (
+              <NewPermitDrawer key={label} trigger={<button type="button" className={kelas}>{isi}</button>} />
+            );
+          })}
         </div>
       </section>
 
       <section id="jadwal" className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Jadwal minggu ini</h2>
-          <Link href="/d/history" className="text-xs font-medium text-primary">Lihat riwayat</Link>
+          <Link href="/d/history" className="text-sm font-medium text-primary">Lihat riwayat</Link>
         </div>
         <div className="grid grid-cols-7 gap-1">
           {MINGGU.map((date, i) => {
@@ -169,12 +184,12 @@ export default function EmployeeHomePage() {
                 aria-pressed={aktif}
                 onClick={() => setDayIndex(i)}
                 className={cn(
-                  "flex flex-col items-center gap-1 rounded-xl py-2 text-[11px] transition-colors",
+                  "flex flex-col items-center gap-1 rounded-xl py-2 text-sm transition-colors",
                   aktif ? "bg-primary text-primary-foreground" : "bg-white text-muted-foreground hover:bg-muted",
                 )}
               >
                 <span>{HARI_SINGKAT[date.getDay()]}</span>
-                <span className="text-sm font-semibold">{date.getDate()}</span>
+                <span className="text-base font-semibold">{date.getDate()}</span>
                 <span className={cn("size-1.5 rounded-full", libur ? "bg-muted-foreground/30" : aktif ? "bg-white" : "bg-primary")} />
               </button>
             );
@@ -188,12 +203,12 @@ export default function EmployeeHomePage() {
               </span>
               <div>
                 <p className="font-semibold">Shift {jadwal.shift}</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   {jadwal.unit} · {jadwal.waktu}
                 </p>
               </div>
             </div>
-            <Badge variant={dayIndex === 0 ? "secondary" : "outline"}>
+            <Badge variant={dayIndex === 0 ? "secondary" : "outline"} className="text-sm">
               {dayIndex === 0 ? "Hari ini" : `${tanggalDipilih.getDate()} ${BULAN[tanggalDipilih.getMonth()]}`}
             </Badge>
           </CardContent>
@@ -209,9 +224,9 @@ export default function EmployeeHomePage() {
                 <span className={cn("grid size-9 place-items-center rounded-xl", item.tone)}>
                   <item.icon className="size-5" />
                 </span>
-                <p className="text-xs text-muted-foreground">{item.label}</p>
+                <p className="text-sm text-muted-foreground">{item.label}</p>
                 <p className="text-xl font-semibold">
-                  {item.value} <span className="text-sm font-normal">{item.unit}</span>
+                  {item.value} <span className="text-base font-normal">{item.unit}</span>
                 </p>
               </CardContent>
             </Card>
@@ -222,7 +237,7 @@ export default function EmployeeHomePage() {
       <section id="aktivitas" className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Pengajuan terbaru</h2>
-          <Link href="/d/permits" className="text-xs font-medium text-primary">Lihat semua</Link>
+          <Link href="/d/permits" className="text-sm font-medium text-primary">Lihat semua</Link>
         </div>
         <Card>
           <CardContent className="space-y-4">
@@ -232,10 +247,10 @@ export default function EmployeeHomePage() {
                   <item.icon className="size-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium">{item.judul}</p>
-                  <p className="truncate text-xs text-muted-foreground">{item.periode}</p>
+                  <p className="text-base font-medium">{item.judul}</p>
+                  <p className="truncate text-sm text-muted-foreground">{item.periode}</p>
                 </div>
-                <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium", STATUS_STYLE[item.status])}>{item.status}</span>
+                <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-sm font-medium", STATUS_STYLE[item.status])}>{item.status}</span>
               </div>
             ))}
           </CardContent>
@@ -252,8 +267,8 @@ export default function EmployeeHomePage() {
                   <Megaphone className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium">{item.judul}</p>
-                  <p className="text-xs text-muted-foreground">{item.isi}</p>
+                  <p className="text-base font-medium">{item.judul}</p>
+                  <p className="text-sm text-muted-foreground">{item.isi}</p>
                 </div>
                 <Button variant="ghost" aria-label="Tutup pengumuman" onClick={() => setPengumuman((list) => list.filter((p) => p.id !== item.id))}>
                   <X />
@@ -262,23 +277,28 @@ export default function EmployeeHomePage() {
             </Card>
           ))
         ) : (
-          <p className="text-center text-sm text-muted-foreground">Tidak ada pengumuman baru.</p>
+          <p className="text-center text-base text-muted-foreground">Tidak ada pengumuman baru.</p>
         )}
       </section>
 
-      <Link
-        href="/d/permits/new"
-        className="flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-linear-to-r from-[#8f171b] to-primary p-4 text-primary-foreground shadow-sm"
-      >
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-white/75">Dukungan tim</p>
-          <p className="font-semibold">Butuh izin atau cuti?</p>
-          <p className="text-sm text-white/75">Kirim pengajuan dengan mudah.</p>
-        </div>
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
-          <ShieldPlus className="size-6" />
-        </span>
-      </Link>
-    </div>
+      <NewPermitDrawer
+        trigger={
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 overflow-hidden rounded-2xl bg-linear-to-r from-[#8f171b] to-primary p-4 text-left text-primary-foreground shadow-sm"
+          >
+            <div className="space-y-1">
+              <p className="text-sm font-medium uppercase tracking-wide text-white/75">Dukungan tim</p>
+              <p className="font-semibold">Butuh izin atau cuti?</p>
+              <p className="text-base text-white/75">Kirim pengajuan dengan mudah.</p>
+            </div>
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
+              <ShieldPlus className="size-6" />
+            </span>
+          </button>
+        }
+      />
+      </div>
+    </>
   );
 }

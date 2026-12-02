@@ -85,8 +85,8 @@ function buildAbsensi(year: number, month: number): Absensi[] {
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="truncate text-sm font-medium">{value}</p>
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="truncate text-base font-medium">{value}</p>
     </div>
   );
 }
@@ -104,10 +104,10 @@ function AbsensiCard({ data, open, onToggle }: { data: Absensi; open: boolean; o
             <Icon className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">{tanggalLabel}</p>
-            <p className="text-xs text-muted-foreground">{hadir ? `Shift Pagi · ${data.masuk} - ${data.keluar}` : "Tidak ada check-in"}</p>
+            <p className="text-base font-medium">{tanggalLabel}</p>
+            <p className="text-sm text-muted-foreground">{hadir ? `Shift Pagi · ${data.masuk} - ${data.keluar}` : "Tidak ada check-in"}</p>
           </div>
-          <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium", STATUS_STYLE[data.status])}>{data.status}</span>
+          <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-sm font-medium", STATUS_STYLE[data.status])}>{data.status}</span>
           {open ? <ChevronUp className="size-4 text-muted-foreground" /> : <ChevronDown className="size-4 text-muted-foreground" />}
         </button>
 
@@ -119,8 +119,8 @@ function AbsensiCard({ data, open, onToggle }: { data: Absensi; open: boolean; o
               <Meta label="Durasi kerja" value={hadir ? formatDurasi(menit(data.keluar!) - menit(data.masuk!)) : "-"} />
               <Meta label="Lokasi" value={data.lokasi ?? "-"} />
             </div>
-            {data.catatan && <p className="rounded-xl bg-muted/50 p-3 text-sm">{data.catatan}</p>}
-            <p className="text-[11px] text-muted-foreground">{data.id}</p>
+            {data.catatan && <p className="rounded-xl bg-muted/50 p-3 text-base">{data.catatan}</p>}
+            <p className="text-sm text-muted-foreground">{data.id}</p>
           </div>
         )}
       </CardContent>
@@ -153,7 +153,7 @@ export default function EmployeeHistoryPage() {
     <div className="space-y-5 p-4 pb-6">
       <div>
         <h1 className="text-xl font-semibold">Riwayat presensi</h1>
-        <p className="text-sm text-muted-foreground">Catatan kehadiran Anda per bulan.</p>
+        <p className="text-base text-muted-foreground">Catatan kehadiran Anda per bulan.</p>
       </div>
 
       <Card>
@@ -163,7 +163,7 @@ export default function EmployeeHistoryPage() {
               <ChevronLeft />
               Bulan lalu
             </Button>
-            <p className="text-sm font-semibold">
+            <p className="text-base font-semibold">
               {BULAN[cursor.getMonth()]} {cursor.getFullYear()}
             </p>
             <Button variant="outline" disabled={cursor >= MAX_MONTH} onClick={() => gantiBulan(1)}>
@@ -175,19 +175,19 @@ export default function EmployeeHistoryPage() {
           <div className="grid grid-cols-4 gap-2 text-center">
             <div className="rounded-xl bg-emerald-50 p-2">
               <p className="font-semibold text-emerald-700">{jumlahHadir}</p>
-              <p className="text-[10px] text-emerald-700">Hadir</p>
+              <p className="text-sm text-emerald-700">Hadir</p>
             </div>
             <div className="rounded-xl bg-amber-50 p-2">
               <p className="font-semibold text-amber-700">{jumlahTerlambat}</p>
-              <p className="text-[10px] text-amber-700">Terlambat</p>
+              <p className="text-sm text-amber-700">Terlambat</p>
             </div>
             <div className="rounded-xl bg-sky-50 p-2">
               <p className="font-semibold text-sky-700">{jumlahIzin}</p>
-              <p className="text-[10px] text-sky-700">Izin</p>
+              <p className="text-sm text-sky-700">Izin</p>
             </div>
             <div className="rounded-xl bg-muted/50 p-2">
               <p className="font-semibold">{Math.floor(totalMenit / 60)}j</p>
-              <p className="text-[10px] text-muted-foreground">Total kerja</p>
+              <p className="text-sm text-muted-foreground">Total kerja</p>
             </div>
           </div>
 
@@ -229,12 +229,12 @@ export default function EmployeeHistoryPage() {
           ))
         ) : (
           <Card>
-            <CardContent className="py-8 text-center text-sm text-muted-foreground">Tidak ada catatan untuk filter ini.</CardContent>
+            <CardContent className="py-8 text-center text-base text-muted-foreground">Tidak ada catatan untuk filter ini.</CardContent>
           </Card>
         )}
       </div>
 
-      <p className="text-center text-xs text-muted-foreground">Data demo. Akhir pekan dan tanggal mendatang tidak ditampilkan.</p>
+      <p className="text-center text-sm text-muted-foreground">Data demo. Akhir pekan dan tanggal mendatang tidak ditampilkan.</p>
     </div>
   );
 }

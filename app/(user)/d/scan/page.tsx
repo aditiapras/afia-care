@@ -15,7 +15,7 @@ export default function EmployeeScanPage() {
     <div className="space-y-5 p-4">
       <div>
         <h1 className="text-2xl font-semibold">Scan presensi</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           Check-in dan check-out dengan QR di lokasi klinik.
         </p>
       </div>
@@ -26,9 +26,9 @@ export default function EmployeeScanPage() {
             <CameraIcon className="size-8" />
           </span>
           <div className="space-y-2">
-            <Badge variant="outline">Kamera belum terhubung</Badge>
+            <Badge variant="outline" className="text-sm">Kamera belum terhubung</Badge>
             <p className="font-medium">Pemindai QR akan tampil di sini</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               Akses kamera dan validasi token perlu dihubungkan ke layanan absensi sebelum scan dapat mencatat kehadiran.
             </p>
           </div>

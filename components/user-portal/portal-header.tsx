@@ -47,7 +47,7 @@ export function PortalHeader() {
         </div>
       </div>
       <div className="relative z-10 mt-7">
-        <p className="text-sm text-white/75">Selamat pagi,</p>
+        <p className="text-base text-white/75">Selamat pagi,</p>
         <p className="text-lg font-semibold">{name}!</p>
       </div>
     </header>

@@ -39,7 +39,7 @@ export function BottomNav() {
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 rounded-md text-[10px] font-medium transition-colors",
+              "flex flex-col items-center justify-center gap-1 rounded-md text-sm font-medium transition-colors",
               prominent ? "-mt-5 gap-0.5" : "",
               isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
             )}

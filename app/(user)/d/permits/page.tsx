@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { toast } from "sonner";
 import {
   Ban,
@@ -20,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { NewPermitDrawer } from "@/components/user-portal/new-permit-drawer";
 import { cn } from "@/lib/utils";
 
 type Status = "Menunggu" | "Disetujui" | "Ditolak" | "Dibatalkan";
@@ -65,8 +65,8 @@ const STATUS_STYLE: Record<Status, string> = {
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="truncate text-sm font-medium">{value}</p>
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="truncate text-base font-medium">{value}</p>
     </div>
   );
 }
@@ -91,11 +91,11 @@ function PermitCard({ permit, open, onToggle, onCancel }: { permit: Permit; open
             <p className="font-medium">
               {permit.jenis} · {permit.durasi} hari
             </p>
-            <p className="text-sm">{permit.durasi > 1 ? `${permit.mulai} - ${permit.selesai}` : permit.mulai}</p>
-            <p className="truncate text-xs text-muted-foreground">{permit.alasan}</p>
+            <p className="text-base">{permit.durasi > 1 ? `${permit.mulai} - ${permit.selesai}` : permit.mulai}</p>
+            <p className="truncate text-sm text-muted-foreground">{permit.alasan}</p>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
-            <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium", STATUS_STYLE[permit.status])}>
+            <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium", STATUS_STYLE[permit.status])}>
               <StatusIcon className="size-3" />
               {permit.status}
             </span>
@@ -113,8 +113,8 @@ function PermitCard({ permit, open, onToggle, onCancel }: { permit: Permit; open
               <Meta label="Lampiran" value={permit.lampiran ?? "Tidak ada"} />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Alasan</p>
-              <p className="text-sm">{permit.alasan}</p>
+              <p className="text-sm text-muted-foreground">Alasan</p>
+              <p className="text-base">{permit.alasan}</p>
             </div>
 
             <ol className="space-y-3">
@@ -124,16 +124,16 @@ function PermitCard({ permit, open, onToggle, onCancel }: { permit: Permit; open
                     {step.done ? <CircleCheck className="size-5" /> : <Clock3 className="size-5" />}
                   </span>
                   <div>
-                    <p className="text-sm font-medium">{step.label}</p>
-                    <p className="text-xs text-muted-foreground">{step.detail}</p>
+                    <p className="text-base font-medium">{step.label}</p>
+                    <p className="text-sm text-muted-foreground">{step.detail}</p>
                   </div>
                 </li>
               ))}
             </ol>
 
             {permit.catatan && (
-              <div className="rounded-xl bg-muted/50 p-3 text-sm">
-                <p className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
+              <div className="rounded-xl bg-muted/50 p-3 text-base">
+                <p className="mb-1 flex items-center gap-1 text-sm text-muted-foreground">
                   <Info className="size-3" />
                   Catatan atasan
                 </p>
@@ -177,26 +177,30 @@ export default function EmployeePermitsPage() {
     <div className="space-y-5 p-4 pb-6">
       <div>
         <h1 className="text-2xl font-semibold">Work permit</h1>
-        <p className="text-sm text-muted-foreground">Riwayat dan status pengajuan Anda.</p>
+        <p className="text-base text-muted-foreground">Riwayat dan status pengajuan Anda.</p>
       </div>
 
-      <Button nativeButton={false} className="w-full" render={<Link href="/d/permits/new" />}>
-        <Plus />
-        Ajukan work permit
-      </Button>
+      <NewPermitDrawer
+        trigger={
+          <Button className="w-full">
+            <Plus />
+            Ajukan work permit
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-xl bg-amber-50 p-3 text-center">
           <p className="text-lg font-semibold text-amber-700">{countOf("Menunggu")}</p>
-          <p className="text-[11px] text-amber-700">Menunggu</p>
+          <p className="text-sm text-amber-700">Menunggu</p>
         </div>
         <div className="rounded-xl bg-emerald-50 p-3 text-center">
           <p className="text-lg font-semibold text-emerald-700">{countOf("Disetujui")}</p>
-          <p className="text-[11px] text-emerald-700">Disetujui</p>
+          <p className="text-sm text-emerald-700">Disetujui</p>
         </div>
         <div className="rounded-xl bg-rose-50 p-3 text-center">
           <p className="text-lg font-semibold text-primary">{CUTI_BALANCE} hr</p>
-          <p className="text-[11px] text-primary">Saldo cuti</p>
+          <p className="text-sm text-primary">Saldo cuti</p>
         </div>
       </div>
 
@@ -239,12 +243,12 @@ export default function EmployeePermitsPage() {
           ))
         ) : (
           <Card>
-            <CardContent className="py-8 text-center text-sm text-muted-foreground">Tidak ada pengajuan yang cocok.</CardContent>
+            <CardContent className="py-8 text-center text-base text-muted-foreground">Tidak ada pengajuan yang cocok.</CardContent>
           </Card>
         )}
       </div>
 
-      <p className="text-center text-xs text-muted-foreground">Data demo. Riwayat akan tersimpan setelah backend permit tersedia.</p>
+      <p className="text-center text-sm text-muted-foreground">Data demo. Riwayat akan tersimpan setelah backend permit tersedia.</p>
     </div>
   );
 }

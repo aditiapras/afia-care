@@ -110,8 +110,8 @@ function InfoRow({ icon: Icon, label, value }: { icon: typeof User; label: strin
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="text-sm font-medium wrap-break-word">{value}</p>
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="text-base font-medium wrap-break-word">{value}</p>
       </div>
     </div>
   );
@@ -124,8 +124,8 @@ function MenuRow({ icon: Icon, label, desc, onClick }: { icon: typeof User; labe
         <Icon className="size-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium">{label}</p>
-        <p className="text-xs text-muted-foreground">{desc}</p>
+        <p className="text-base font-medium">{label}</p>
+        <p className="text-sm text-muted-foreground">{desc}</p>
       </div>
       <ChevronRight className="size-4 text-muted-foreground" />
     </button>
@@ -201,11 +201,11 @@ export default function EmployeeProfilePage() {
     <div className="space-y-5 p-4 pb-6">
       <div>
         <h1 className="text-2xl font-semibold">Profil</h1>
-        <p className="text-sm text-muted-foreground">Informasi akun dan pengaturan Anda.</p>
+        <p className="text-base text-muted-foreground">Informasi akun dan pengaturan Anda.</p>
       </div>
 
       {notice && (
-        <div role="status" className="flex items-start justify-between gap-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">
+        <div role="status" className="flex items-start justify-between gap-3 rounded-xl bg-emerald-50 p-3 text-base text-emerald-800">
           <span>{notice}</span>
           <button type="button" aria-label="Tutup pemberitahuan" onClick={() => setNotice("")}>
             <X className="size-4" />
@@ -230,23 +230,23 @@ export default function EmployeeProfilePage() {
                 <Camera className="size-3.5" />
               </button>
             </div>
-            <Badge variant="secondary" className="gap-1">
+            <Badge variant="secondary" className="gap-1 text-sm">
               <BadgeCheck />
               Aktif
             </Badge>
           </div>
           <div>
             <p className="text-lg font-semibold">{name}</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               {DUMMY.jabatan} · {DUMMY.unit}
             </p>
-            <p className="text-xs text-muted-foreground">NIP {DUMMY.nip}</p>
+            <p className="text-sm text-muted-foreground">NIP {DUMMY.nip}</p>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {STAT_ITEMS.map((item) => (
               <div key={item.label} className="rounded-xl bg-muted/50 p-3 text-center">
                 <p className="font-semibold">{item.value}</p>
-                <p className="text-[11px] leading-tight text-muted-foreground">{item.label}</p>
+                <p className="text-sm leading-tight text-muted-foreground">{item.label}</p>
               </div>
             ))}
           </div>
@@ -326,12 +326,12 @@ export default function EmployeeProfilePage() {
               <IdCard className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">{doc.nama}</p>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="text-base font-medium">{doc.nama}</p>
+              <p className="truncate text-sm text-muted-foreground">
                 {doc.detail} · {doc.berlaku}
               </p>
             </div>
-            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium", STATUS_STYLE[doc.status])}>{doc.status}</span>
+            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-sm font-medium", STATUS_STYLE[doc.status])}>{doc.status}</span>
           </div>
         ))}
       </Section>
@@ -340,8 +340,8 @@ export default function EmployeeProfilePage() {
         {NOTIF_ITEMS.map((item) => (
           <div key={item.key} className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-sm font-medium">{item.label}</p>
-              <p className="text-xs text-muted-foreground">{item.desc}</p>
+              <p className="text-base font-medium">{item.label}</p>
+              <p className="text-sm text-muted-foreground">{item.desc}</p>
             </div>
             <Toggle
               label={item.label}
@@ -363,8 +363,8 @@ export default function EmployeeProfilePage() {
               <ShieldCheck className="size-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-medium">Verifikasi dua langkah</p>
-              <p className="text-xs text-muted-foreground">Kode dikirim ke ponsel saat login</p>
+              <p className="text-base font-medium">Verifikasi dua langkah</p>
+              <p className="text-sm text-muted-foreground">Kode dikirim ke ponsel saat login</p>
             </div>
           </div>
           <Toggle label="Verifikasi dua langkah" checked={twoFactor} onChange={setTwoFactor} />
@@ -372,7 +372,7 @@ export default function EmployeeProfilePage() {
 
         <div className="space-y-3 border-t pt-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium">Ubah kata sandi</p>
+            <p className="text-base font-medium">Ubah kata sandi</p>
             <Button variant="outline" onClick={() => setShowForm((v) => !v)}>
               <Key />
               {showForm ? "Tutup" : "Ubah"}
@@ -392,7 +392,7 @@ export default function EmployeeProfilePage() {
                 <Label htmlFor="konfirmasi">Konfirmasi kata sandi baru</Label>
                 <Input id="konfirmasi" name="konfirmasi" type={showPwd ? "text" : "password"} className="h-9" minLength={8} required />
               </div>
-              {pwdError && <p className="text-xs text-destructive">{pwdError}</p>}
+              {pwdError && <p className="text-sm text-destructive">{pwdError}</p>}
               <div className="flex items-center justify-between gap-2">
                 <Button type="button" variant="ghost" onClick={() => setShowPwd((v) => !v)}>
                   {showPwd ? <EyeOff /> : <Eye />}
@@ -408,18 +408,18 @@ export default function EmployeeProfilePage() {
         </div>
 
         <div className="space-y-3 border-t pt-4">
-          <p className="text-sm font-medium">Perangkat aktif</p>
+          <p className="text-base font-medium">Perangkat aktif</p>
           {perangkat.map((device) => (
             <div key={device.nama} className="flex items-center gap-3">
               <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
                 <Smartphone className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium">{device.nama}</p>
-                <p className="text-xs text-muted-foreground">{device.info}</p>
+                <p className="text-base font-medium">{device.nama}</p>
+                <p className="text-sm text-muted-foreground">{device.info}</p>
               </div>
               {device.ini ? (
-                <Badge variant="outline">Perangkat ini</Badge>
+                <Badge variant="outline" className="text-sm">Perangkat ini</Badge>
               ) : (
                 <Button variant="ghost" onClick={() => revoke(device.nama)}>
                   Keluarkan
@@ -442,20 +442,20 @@ export default function EmployeeProfilePage() {
             <Award className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">Penilaian kinerja</p>
-            <p className="text-xs text-muted-foreground">Terakhir dinilai Oktober 2026</p>
+            <p className="text-base font-medium">Penilaian kinerja</p>
+            <p className="text-sm text-muted-foreground">Terakhir dinilai Oktober 2026</p>
           </div>
-          <Badge variant="secondary">Baik</Badge>
+          <Badge variant="secondary" className="text-sm">Baik</Badge>
         </div>
         <div className="flex items-center gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-primary">
             <HeartPulse className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">Pemeriksaan kesehatan</p>
-            <p className="text-xs text-muted-foreground">Jadwal berikutnya 10 Jan 2027</p>
+            <p className="text-base font-medium">Pemeriksaan kesehatan</p>
+            <p className="text-sm text-muted-foreground">Jadwal berikutnya 10 Jan 2027</p>
           </div>
-          <Badge variant="outline">Jan 2027</Badge>
+          <Badge variant="outline" className="text-sm">Jan 2027</Badge>
         </div>
       </Section>
 
